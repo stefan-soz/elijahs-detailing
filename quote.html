@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Detail — Elijah's Car Detailing</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================= SYSTEM DESIGN TOKENS ================= */
+    :root {
+      --bg: #000000;
+      --text: #FFFFFF;
+      --text-muted: #B8B8B8;
+      --accent: #E31220;
+      --accent-hover: #FFFFFF;
+      --accent-glow: rgba(227, 18, 32, 0.55);
+      --glass-scrolled: rgba(18, 18, 18, 0.85);
+      --bg-card: #111111;
+      --focus-ring: #E31220;
+      --error: #EF4444;
+      --error-bg: rgba(239, 68, 68, 0.14);
+      --btn-bg: #E31220;
+      --radius-main: 25px;
+      --radius-item: 25px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Montserrat", sans-serif;
+      font-weight: 500;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--glass-scrolled);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 16px 28px;
+    }
+
+    .header-container {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      min-height: 48px;
+    }
+
+    .back-btn {
+      font-family: "Montserrat", sans-serif;
+      text-decoration: none;
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      transition: background-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+      z-index: 2;
+    }
+
+    .back-btn:hover {
+      background: var(--accent-hover);
+      color: #000000;
+      box-shadow: 0 0 24px var(--accent-glow), 0 0 8px var(--accent-glow);
+    }
+
+    .back-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+    }
+
+    .header-logo {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .header-logo img {
+      max-height: 48px;
+      width: auto;
+      display: block;
+    }
+
+    .header-spacer {
+      width: 110px;
+      z-index: 2;
+    }
+
+    /* ================= MAIN LAYOUT ================= */
+    .booking-section {
+      width: 100%;
+      padding: 56px 28px 80px;
+      flex: 1 0 auto;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: start;
+      width: 100%;
+    }
+
+    /* ================= CONTACT INFO (LEFT ON DESKTOP, COMPACT TOP ON MOBILE) ================= */
+    .contact-panel {
+      background: var(--bg-card);
+      border: none;
+      border-radius: var(--radius-main);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-title {
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .contact-title-white {
+      color: #FFFFFF;
+      text-shadow: 0 0 24px var(--accent-glow), 0 0 8px var(--accent-glow);
+    }
+
+    .contact-desc {
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-link,
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: none;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent);
+    }
+
+    .contact-item {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .contact-link svg,
+    .contact-item svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2.2;
+      flex-shrink: 0;
+    }
+
+    .contact-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-social-link {
+      flex: 1 1 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: none;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-social-link:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--accent);
+    }
+
+    .contact-social-link svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ================= FORM CARD (RIGHT ON DESKTOP) ================= */
+    .form-card {
+      background: var(--bg-card);
+      border: none;
+      border-radius: var(--radius-main);
+      padding: 40px 36px;
+      width: 100%;
+    }
+
+    .form-heading {
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .form-heading-white {
+      color: #FFFFFF;
+      text-shadow: 0 0 24px var(--accent-glow), 0 0 8px var(--accent-glow);
+    }
+
+    .form-subtext {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 620px;
+    }
+
+    .form-section-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-top: 28px;
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border: none;
+    }
+
+    .form-section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .form-sub-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      margin-top: 18px;
+      margin-bottom: 12px;
+    }
+
+    .message-banner {
+      display: none;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      align-items: center;
+      line-height: 1.45;
+    }
+
+    .message-banner.error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .form-row.two-cols {
+        flex-direction: row;
+      }
+      .form-row.two-cols .form-group {
+        flex: 1;
+      }
+    }
+
+    .form-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: none;
+      padding: 18px 24px;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 500;
+      font-family: "Montserrat", sans-serif;
+      outline: none;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: none;
+      padding: 20px 24px;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 500;
+      font-family: "Montserrat", sans-serif;
+      outline: none;
+      border-radius: var(--radius-main);
+      min-height: 120px;
+      resize: vertical;
+      transition: background-color 0.2s ease;
+    }
+
+    .form-group select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E31220' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 22px center;
+      background-size: 16px;
+      padding-right: 48px;
+    }
+
+    .form-group select option {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    .form-group input.invalid,
+    .form-group textarea.invalid,
+    .form-group select.invalid {
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .form-group input:hover,
+    .form-group textarea:hover,
+    .form-group select:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .form-group label {
+      position: absolute;
+      left: 20px;
+      top: 18px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+      padding: 0 8px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, font-size 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      transform-origin: left top;
+    }
+
+    .form-group input:focus ~ label,
+    .form-group input:not(:placeholder-shown) ~ label,
+    .form-group textarea:focus ~ label,
+    .form-group textarea:not(:placeholder-shown) ~ label,
+    .form-group select:focus ~ label,
+    .form-group select.has-value ~ label {
+      transform: translateY(-27px);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--bg-card);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .form-group input:-webkit-autofill,
+    .form-group input:-webkit-autofill:hover,
+    .form-group input:-webkit-autofill:focus,
+    .form-group textarea:-webkit-autofill,
+    .form-group textarea:-webkit-autofill:hover,
+    .form-group textarea:-webkit-autofill:focus {
+      -webkit-text-fill-color: var(--text);
+      -webkit-box-shadow: 0 0 0 1000px #161616 inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    .form-group input:-webkit-autofill ~ label,
+    .form-group textarea:-webkit-autofill ~ label {
+      transform: translateY(-27px);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--bg-card);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Checkboxes matching service sheet */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .checkbox-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .checkbox-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: none;
+      padding: 13px 18px;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .checkbox-tile:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .checkbox-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .checkbox-tile input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .checkbox-price {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .submit-btn {
+      font-family: "Montserrat", sans-serif;
+      width: 100%;
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      border: none;
+      padding: 17px 28px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      transition: background-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+      margin-top: 8px;
+    }
+
+    .submit-btn:hover {
+      background: #FFFFFF;
+      color: #000000;
+      box-shadow: 0 0 24px var(--accent-glow), 0 0 8px var(--accent-glow);
+    }
+
+    .submit-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+    }
+
+    .form-trust-notice {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .form-trust-notice a {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .form-trust-notice a:hover {
+      color: var(--accent);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .site-header {
+        padding: 14px 20px;
+      }
+
+      .booking-section {
+        padding: 36px 20px 64px;
+      }
+
+      .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      /* Mobile contact info on top, compact/smaller than form */
+      .contact-panel {
+        order: -1;
+        padding: 20px 18px;
+        gap: 14px;
+      }
+
+      .contact-title {
+        font-size: 1.1rem;
+      }
+
+      .contact-desc {
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .contact-list {
+        gap: 8px;
+      }
+
+      .contact-link,
+      .contact-item {
+        padding: 10px 16px;
+        font-size: 0.82rem;
+      }
+
+      .contact-social-link {
+        padding: 9px 14px;
+        font-size: 0.74rem;
+      }
+
+      .form-card {
+        padding: 32px 22px;
+      }
+
+      .header-spacer {
+        display: none;
+      }
+
+      .header-logo img {
+        max-height: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="back-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </a>
+
+      <a href="index.html" class="header-logo" aria-label="Elijah's Car Detailing Home">
+        <img src="images/Logo2.png" alt="Elijah's Car Detailing Logo" />
+      </a>
+
+      <div class="header-spacer"></div>
+    </div>
+  </header>
+
+  <main class="booking-section">
+    <div class="booking-grid">
+      <!-- LEFT ON DESKTOP / TOP ON MOBILE: CONTACT INFO -->
+      <aside class="contact-panel" aria-label="Contact Information">
+        <h2 class="contact-title">Contact <span class="contact-title-white">Info</span></h2>
+        <p class="contact-desc">
+          Mobile detailing in Yellow Springs, OH and nearby towns. Reach out to check openings and schedule your detail.
+        </p>
+
+        <div class="contact-list">
+          <a href="tel:2704189379" class="contact-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            270-418-9379
+          </a>
+
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Yellow Springs, OH &amp; Surrounding Towns</span>
+          </div>
+        </div>
+
+        <div class="contact-socials">
+          <a href="https://www.facebook.com/ElijahsCarDetailingYS" target="_blank" rel="noopener noreferrer" class="contact-social-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+
+          <a href="https://www.instagram.com/elijah_cardetailing?igsh=MXAzMTEweHU0aDRhNg==" target="_blank" rel="noopener noreferrer" class="contact-social-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Instagram
+          </a>
+        </div>
+      </aside>
+
+      <!-- RIGHT ON DESKTOP: BOOKING FORM -->
+      <section class="form-card" aria-label="Detail Booking Request Form">
+        <h1 class="form-heading">Request a <span class="form-heading-white">Quote.</span></h1>
+        <p class="form-subtext">
+          Select the services you need and roughly when you want it done we'll confirm availability, send your quote, and follow up with you.
+        </p>
+
+        <div id="status-banner" class="message-banner" role="alert">
+          <span id="status-text"></span>
+        </div>
+
+        <form id="detail-booking-form" action="https://formsubmit.co/stefanswebdesigns@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_next" value="https://elijahs-detailing.stefanswebdesigns.workers.dev/thanks.html" />
+          <input type="hidden" name="_subject" value="New Detail Quote Request - Elijah's Car Detailing" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+
+          <div class="form-section-title">Your Info</div>
+
+          <div class="form-row two-cols">
+            <div class="form-group">
+              <input type="text" id="full-name" name="full_name" placeholder=" " required />
+              <label for="full-name">Your Name</label>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="phone" name="phone" placeholder=" " required />
+              <label for="phone">Phone Number</label>
+            </div>
+          </div>
+
+          <div class="form-row two-cols">
+            <div class="form-group">
+              <input type="email" id="email" name="email" placeholder=" " />
+              <label for="email">Email Address (Optional)</label>
+            </div>
+            <div class="form-group">
+              <input type="text" id="location" name="town_or_location" placeholder=" " required />
+              <label for="location">Town / Location</label>
+            </div>
+          </div>
+
+          <div class="form-section-title">Vehicle &amp; Timing</div>
+
+          <div class="form-row two-cols">
+            <div class="form-group">
+              <select id="vehicle-size" name="vehicle_type" required>
+                <option value="" disabled selected hidden></option>
+                <option value="Coupe">Coupe</option>
+                <option value="Sedan">Sedan</option>
+                <option value="SUV">SUV</option>
+                <option value="Truck">Truck</option>
+                <option value="Golf Cart">Golf Cart</option>
+              </select>
+              <label for="vehicle-size">Vehicle Type</label>
+            </div>
+            <div class="form-group">
+              <input type="text" id="vehicle-model" name="vehicle_make_model" placeholder=" " required />
+              <label for="vehicle-model">Year / Make / Model</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <select id="timeframe" name="when_do_you_want_it_done" required>
+                <option value="" disabled selected hidden></option>
+                <option value="Next available opening">Next available opening</option>
+                <option value="Today or tomorrow">Today or tomorrow</option>
+                <option value="This week">This week</option>
+                <option value="Next week">Next week</option>
+                <option value="Later this month">Later this month</option>
+                <option value="IDK / Flexible">IDK / Flexible</option>
+              </select>
+              <label for="timeframe">When do you want it done?</label>
+            </div>
+          </div>
+
+          <!-- SELECT SERVICES -->
+          <div class="form-section-title">Select Services</div>
+          <div class="checkbox-grid">
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Bronze Interior Detail" />
+                <span class="checkbox-name">Bronze Interior</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Silver Interior Detail" />
+                <span class="checkbox-name">Silver Interior</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Gold Interior Detail" />
+                <span class="checkbox-name">Gold Interior</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Exterior Wash" />
+                <span class="checkbox-name">Exterior Wash</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Leather Conditioning" />
+                <span class="checkbox-name">Leather Conditioning</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Pet Hair Removal" />
+                <span class="checkbox-name">Pet Hair Removal</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Odor Treatment" />
+                <span class="checkbox-name">Odor Treatment</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Headliner Cleaning" />
+                <span class="checkbox-name">Headliner Cleaning</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Protective Finish" />
+                <span class="checkbox-name">Protective Finish</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Tire Well Cleaning" />
+                <span class="checkbox-name">Tire Well Cleaning</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Quick Wax" />
+                <span class="checkbox-name">Quick Wax</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Long-Lasting Wax" />
+                <span class="checkbox-name">Long-Lasting Wax</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Hydrophobic Paint Sealant" />
+                <span class="checkbox-name">Hydrophobic Paint Sealant</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Plastic Protective Finish" />
+                <span class="checkbox-name">Plastic Protective Finish</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Tire Shine" />
+                <span class="checkbox-name">Tire Shine</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Tire Shine Compound" />
+                <span class="checkbox-name">Tire Shine Compound</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Clay Bar Treatment" />
+                <span class="checkbox-name">Clay Bar Treatment</span>
+              </span>
+            </label>
+            <label class="checkbox-tile">
+              <span class="checkbox-left">
+                <input type="checkbox" name="services[]" value="Engine Bay Cleaning" />
+                <span class="checkbox-name">Engine Bay Cleaning</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <textarea id="details" name="notes" placeholder=" "></textarea>
+              <label for="details">Vehicle Condition, Preferred Days, or Notes</label>
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="submit-btn">
+            <span>Request Quote</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <div class="form-trust-notice">
+            <span>By submitting this form, you agree to our <a href="privacy.html">privacy policy</a>.</span>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('detail-booking-form');
+    const selects = form.querySelectorAll('select');
+    const statusBanner = document.getElementById('status-banner');
+    const statusText = document.getElementById('status-text');
+
+    selects.forEach((select) => {
+      const syncSelectState = () => {
+        if (select.value) {
+          select.classList.add('has-value');
+        } else {
+          select.classList.remove('has-value');
+        }
+      };
+      select.addEventListener('change', syncSelectState);
+      syncSelectState();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const pkgParam = (params.get('package') || '').toLowerCase();
+    if (pkgParam) {
+      form.querySelectorAll('input[type="checkbox"][name="services[]"]').forEach((cb) => {
+        const val = cb.value.toLowerCase();
+        if (
+          (pkgParam.includes('bronze') && val.includes('bronze')) ||
+          (pkgParam.includes('silver') && val.includes('silver')) ||
+          (pkgParam.includes('gold') && val.includes('gold')) ||
+          (pkgParam.includes('exterior') && val.includes('exterior'))
+        ) {
+          cb.checked = true;
+        }
+      });
+    }
+
+    function showError(message) {
+      statusBanner.className = 'message-banner error';
+      statusText.textContent = message;
+      statusBanner.style.display = 'flex';
+      statusBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    form.addEventListener('submit', (e) => {
+      statusBanner.style.display = 'none';
+      const requiredFields = form.querySelectorAll('[required]');
+      let firstInvalid = null;
+
+      requiredFields.forEach((field) => {
+        field.classList.remove('invalid');
+        if (!field.value || !field.value.trim()) {
+          field.classList.add('invalid');
+          if (!firstInvalid) firstInvalid = field;
+        }
+      });
+
+      if (firstInvalid) {
+        e.preventDefault();
+        showError('Please fill out your name, phone number, town/location, vehicle details, and when you want it done.');
+        firstInvalid.focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept Site — Elijah's Car Detailing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #FFFFFF;
+      --text-muted: #B8B8B8;
+      --accent: #E31220;
+      --accent-hover: #FF2A38;
+      --accent-glow: rgba(227, 18, 32, 0.55);
+      --bg-card: #111111;
+      --focus-ring: #E31220;
+      --btn-bg: #E31220;
+      --radius-main: 25px;
+      --radius-item: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .concept-card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-main);
+      max-width: 520px;
+      width: 100%;
+      padding: 48px 36px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(1.35rem, 3vw, 1.65rem);
+      line-height: 1.25;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: "Montserrat", sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 24px;
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      border-radius: var(--radius-item);
+      transition: background-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #000000;
+      box-shadow: 0 0 24px var(--accent-glow), 0 0 8px var(--accent-glow);
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+    }
+
+    @media (max-width: 480px) {
+      .concept-card {
+        padding: 36px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="concept-card">
+    <h1>This is a concept site, so I have not made all the pages yet.</h1>
+    <p>These are the pages I have made:</p>
+    <div class="button-group">
+      <a href="index.html" class="btn">
+        Main Page
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="quote.html" class="btn">
+        Book Detail Page
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

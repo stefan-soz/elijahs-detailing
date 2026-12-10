@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You — Elijah's Car Detailing</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================= SYSTEM DESIGN TOKENS ================= */
+    :root {
+      --bg: #000000;
+      --text: #FFFFFF;
+      --text-muted: #B8B8B8;
+      --accent: #E31220;
+      --accent-hover: #FFFFFF;
+      --accent-glow: rgba(227, 18, 32, 0.55);
+      --glass-scrolled: rgba(18, 18, 18, 0.85);
+      --bg-card: #111111;
+      --focus-ring: #E31220;
+      --btn-bg: #E31220;
+      --radius-main: 25px;
+      --radius-item: 25px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Montserrat", sans-serif;
+      font-weight: 500;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--glass-scrolled);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: none;
+      padding: 16px 28px;
+    }
+
+    .header-container {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      min-height: 48px;
+    }
+
+    .back-btn {
+      font-family: "Montserrat", sans-serif;
+      text-decoration: none;
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 22px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      transition: background-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+      z-index: 2;
+    }
+
+    .back-btn:hover {
+      background: var(--accent-hover);
+      color: #000000;
+      box-shadow: 0 0 24px var(--accent-glow), 0 0 8px var(--accent-glow);
+    }
+
+    .back-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+    }
+
+    .header-logo {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .header-logo img {
+      max-height: 48px;
+      width: auto;
+      display: block;
+    }
+
+    .header-spacer {
+      width: 110px;
+      z-index: 2;
+    }
+
+    /* ================= CONTAINER & LAYOUT ================= */
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 60px 20px 80px;
+      width: 100%;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= THANK YOU CARD ================= */
+    .thank-you-card {
+      background-color: var(--bg-card);
+      border: none;
+      border-radius: var(--radius-main);
+      padding: 52px 36px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background-color: rgba(227, 18, 32, 0.14);
+      border: none;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      color: var(--accent);
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .thank-you-card h1 {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    .thank-you-heading-white {
+      color: #FFFFFF;
+      text-shadow: 0 0 24px var(--accent-glow), 0 0 8px var(--accent-glow);
+    }
+
+    .thank-you-card p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      line-height: 1.65;
+    }
+
+    .concept-notice {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: none;
+      border-radius: 999px;
+      padding: 16px 24px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .concept-notice strong {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 14px 20px;
+      }
+
+      .header-spacer {
+        display: none;
+      }
+
+      .header-logo img {
+        max-height: 40px;
+      }
+
+      .thank-you-card {
+        padding: 36px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER WITH CENTERED LOGO AND BACK BUTTON -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="back-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Home
+      </a>
+
+      <a href="index.html" class="header-logo" aria-label="Elijah's Car Detailing Home">
+        <img src="images/Logo2.png" alt="Elijah's Car Detailing Logo" />
+      </a>
+
+      <div class="header-spacer"></div>
+    </div>
+  </header>
+
+  <!-- THANK YOU CONTENT CONTAINER -->
+  <main class="container">
+    <div class="thank-you-card">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+
+      <h1>Request <span class="thank-you-heading-white">Received!</span></h1>
+      <p>We received your request and we will respond within 24 hours.</p>
+
+      <div class="concept-notice">
+        <span><strong>Note:</strong> This is a concept site so the form was sent to Stefan's Web Designs.</span>
+      </div>
+
+      <a href="index.html" class="back-btn" style="width: 100%; max-width: 280px; margin: 0 auto;">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Home
+      </a>
+    </div>
+  </main>
+
+</body>
+</html>
